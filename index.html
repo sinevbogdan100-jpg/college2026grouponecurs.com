@@ -7,7 +7,7 @@
     <meta name="app-build" content="step19.10-compact-layout-2026-10-31-v1">
     <meta name="application-name" content="SBP Information">
     <meta name="apple-mobile-web-app-title" content="SBP Information">
-    <link rel="manifest" href="manifest.webmanifest?v=20261017-admin-tap-v1">
+    <link rel="manifest" href="manifest.webmanifest?v=20270101-icons">
     <meta name="theme-color" content="#ffffff">
     <script>
       // Resolve the saved/system theme before styles load to avoid a white flash.
@@ -148,8 +148,8 @@
         #sbp-launch-animation .sbp-launch-orb{animation-duration:.18s!important}
       }
     </style>
-    <link rel="icon" type="image/png" href="sbp-information.png?v=20261017-admin-tap-v1">
-    <link rel="apple-touch-icon" href="sbp-information.png?v=20261017-admin-tap-v1">
+    <link rel="icon" type="image/png" href="icon-192.png?v=20270101-icons">
+    <link rel="apple-touch-icon" href="icon-180.png?v=20270101-icons">
     <link rel="stylesheet" href="tailwind-local.css?v=20261017-admin-tap-v1">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -163,7 +163,7 @@
     <link rel="modulepreload" href="app.js?v=20261031-dark-mode-v1" fetchpriority="high">
     <link rel="modulepreload" href="firebase.js?v=20261017-admin-tap-v1">
     <link rel="modulepreload" href="utils.js?v=20261017-admin-tap-v1">
-    <link rel="modulepreload" href="schedule.js?v=20261017-admin-tap-v1">
+    <link rel="modulepreload" href="schedule.js?v=20270101-fix">
     <script defer src="performance.js?v=20261017-admin-tap-v1"></script>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
@@ -172,7 +172,7 @@
 <link rel="stylesheet" href="home-overview.css?v=20261017-admin-tap-v1">
 <link rel="stylesheet" href="group-banners.css?v=20261031-group-banners-v1">
 <link rel="stylesheet" href="redesign.css?v=20261031-dark-mode-v1">
-<link rel="stylesheet" href="site-improvements.css?v=20261017-admin-tap-v1">
+<link rel="stylesheet" href="site-improvements.css?v=20270101-fix">
 <link rel="stylesheet" href="dark-mode.css?v=20261031-dark-mode-v1">
 <link rel="stylesheet" href="compact-layout.css?v=20261031-compact-v1">
 </head>
@@ -748,7 +748,7 @@
         <section class="leader-profile-modal-card">
             <div class="student-profile-modal-head">
                 <div><span>Фото профиля</span><h2 id="leader-profile-modal-title">Профиль</h2></div>
-                <button type="button" onclick="closeLeaderPhotoEditor()"><i class="fa-solid fa-xmark"></i></button>
+                <button aria-label="Закрыть" type="button" onclick="closeLeaderPhotoEditor()"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <div class="student-profile-preview-wrap">
@@ -776,7 +776,7 @@
         <section class="student-profile-modal-card">
             <div class="student-profile-modal-head">
                 <div><span>Профиль студента</span><h2 id="student-profile-modal-title">Добавление ученика</h2></div>
-                <button type="button" onclick="closeStudentProfileEditor()"><i class="fa-solid fa-xmark"></i></button>
+                <button aria-label="Закрыть" type="button" onclick="closeStudentProfileEditor()"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <div class="student-profile-preview-wrap">
@@ -841,7 +841,7 @@
         <div class="schedule-editor-sheet bg-white rounded-2xl max-w-md w-full p-5 space-y-4 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
             <div class="modal-sticky-header flex items-center justify-between">
                 <div><h2 id="schedule-editor-title" class="font-bold text-base text-slate-900">Редактирование пары</h2><p class="text-[11px] text-slate-500 mt-0.5">Только для администратора</p></div>
-                <button onclick="closeScheduleEditor()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+                <button aria-label="Закрыть" onclick="closeScheduleEditor()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
             </div>
             <p id="schedule-editor-scope" data-i18n-skip class="text-xs text-indigo-700"></p>
             <div class="rounded-xl bg-indigo-50 border border-indigo-100 p-3 text-[10px] text-indigo-800">
@@ -1013,7 +1013,7 @@
 
     <div id="notifications-modal" class="app-overlay hidden" onclick="if(event.target===this) closeNotifications()">
         <section class="sheet-panel notification-panel">
-            <div class="sheet-head"><div><span class="eyebrow">Центр событий</span><h2>Уведомления</h2></div><button onclick="closeNotifications()"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="sheet-head"><div><span class="eyebrow">Центр событий</span><h2>Уведомления</h2></div><button aria-label="Закрыть" onclick="closeNotifications()"><i class="fa-solid fa-xmark"></i></button></div>
             <div id="notification-admin-composer" class="hidden notification-composer">
                 <select id="notification-priority" aria-label="Тип объявления">
                     <option value="normal">Обычное объявление</option>
@@ -1031,7 +1031,7 @@
 
     <div id="support-modal" class="app-overlay hidden" onclick="if(event.target===this) closeSupport()">
         <section class="sheet-panel support-panel">
-            <div class="sheet-head"><div><span class="eyebrow">Обратная связь</span><h2>Поддержка <span id="support-dialog-badge" class="support-unread-badge hidden" data-i18n-skip aria-live="polite">0</span></h2></div><button onclick="closeSupport()"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="sheet-head"><div><span class="eyebrow">Обратная связь</span><h2>Поддержка <span id="support-dialog-badge" class="support-unread-badge hidden" data-i18n-skip aria-live="polite">0</span></h2></div><button aria-label="Закрыть" onclick="closeSupport()"><i class="fa-solid fa-xmark"></i></button></div>
             <div class="support-intro">Можно сообщить о проблеме или предложить улучшение. Ответ владельца/администратора появится в этом диалоге и в уведомлениях.</div>
             <input id="support-name" class="support-input" placeholder="Ваше имя (необязательно)">
             <div id="support-staff-inbox" class="hidden support-staff-inbox"></div>
@@ -1043,7 +1043,7 @@
 
     <div id="attendance-note-modal" class="app-overlay hidden" onclick="if(event.target===this) closeAttendanceNote()">
         <section class="sheet-panel note-panel">
-            <div class="sheet-head"><div><span class="eyebrow">Примечание</span><h2 id="attendance-note-title">Студент</h2></div><button onclick="closeAttendanceNote()"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="sheet-head"><div><span class="eyebrow">Примечание</span><h2 id="attendance-note-title">Студент</h2></div><button aria-label="Закрыть" onclick="closeAttendanceNote()"><i class="fa-solid fa-xmark"></i></button></div>
             <div id="attendance-note-presets" class="note-presets"></div>
             <textarea id="attendance-note-text" rows="4" placeholder="Например: опоздал на 10 минут"></textarea>
             <button class="primary-wide" onclick="saveAttendanceNote()">Сохранить примечание</button>
@@ -1060,7 +1060,7 @@
                     <div class="font-bold text-sm text-slate-900" id="report-preview-title">Отчёт</div>
                     <div class="text-[10px] text-slate-400" id="report-preview-date"></div>
                 </div>
-                <button onclick="closeReportPreview()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+                <button aria-label="Закрыть" onclick="closeReportPreview()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>

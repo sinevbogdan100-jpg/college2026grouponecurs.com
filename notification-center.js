@@ -140,12 +140,12 @@ export function createNotificationCenter({ getCloud, translate, toast, open }) {
       const entries = Object.entries(delivered).sort((a, b) => b[1] - a[1]).slice(0, 250);
       write(DELIVERY_KEY, JSON.stringify(Object.fromEntries(entries)));
       if (document.visibilityState === 'visible') { await chime(); toast(title); }
-      if (!push && deviceEnabled() && supported() && Notification.permission === 'granted' && document.visibilityState !== 'visible' && registeredContext !== context()) {
+      if (!push && deviceEnabled() && supported() && Notification.permission === 'granted' && document.visibilityState !== 'visible' && (!registeredContext || registeredContext !== context())) {
         try {
           const sw = await worker();
           await sw.showNotification(title, {
             body,
-            icon: './sbp-information-icon.svg',
+            icon: './icon-192.png',
             tag: key,
             silent: false,
             renotify: true,

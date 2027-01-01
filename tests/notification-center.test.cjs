@@ -15,7 +15,7 @@ const context = {
   firebaseConfig: { projectId: 'test-project' },
   localStorage: { getItem(key) { return storage.get(key); }, setItem(key, value) { storage.set(key, value); } },
   Notification: { permission: 'default', async requestPermission() { permissionCalls++; this.permission = 'granted'; return 'granted'; } },
-  navigator: { userAgent: 'Desktop', platform: 'Linux', maxTouchPoints: 0, serviceWorker: { async register() { return registration; }, ready: Promise.resolve(registration), addEventListener() {} } },
+  navigator: { userAgent: 'Desktop', platform: 'Linux', maxTouchPoints: 0, serviceWorker: { async getRegistration() { return null; }, async register() { return registration; }, ready: Promise.resolve(registration), addEventListener() {} } },
   document: { visibilityState: 'visible', getElementById: node, addEventListener() {} },
   async fetch() { cloudCalls++; return { ok: false }; },
   window: { isSecureContext: true, Notification: {}, matchMedia() { return { matches: false }; }, addEventListener() {}, AudioContext: class {
