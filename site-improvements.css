@@ -123,3 +123,8 @@ body.sbp-admin-drawer-open { overflow:hidden; }
   #home-tomorrow-changes li { grid-template-columns:65px minmax(0,1fr);gap:6px; }
 }
 @media(prefers-reduced-motion:reduce) { .sbp-admin-sheet { animation:none!important; } }
+
+@media (max-width: 767px) {
+  html body #sbp-admin-edge { display: none !important; }
+}
+#schedule-pause-status { display: none !important; }

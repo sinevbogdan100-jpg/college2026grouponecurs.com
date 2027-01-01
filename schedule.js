@@ -284,7 +284,10 @@ function scheduleFormatRange(date = scheduleReferenceDate) {
     const monday = scheduleMonday(date);
     const friday = new Date(monday);
     friday.setDate(monday.getDate() + 4);
-    const left = scheduleCalendarLabel(monday, interfaceLocale(), { day:'numeric' });
+    const options = { day:'numeric' };
+    if (monday.getMonth() !== friday.getMonth()) options.month = 'long';
+    if (monday.getFullYear() !== friday.getFullYear()) options.year = 'numeric';
+    const left = scheduleCalendarLabel(monday, interfaceLocale(), options);
     const right = scheduleCalendarLabel(friday, interfaceLocale(), { day:'numeric', month:'long', year:'numeric' });
     return `${left} – ${right}`;
 }

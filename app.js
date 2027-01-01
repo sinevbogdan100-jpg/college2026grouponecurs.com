@@ -4,7 +4,7 @@ import { initRedesign } from './redesign.js?v=20261031-dark-mode-v1';
 import { scheduleCalendarLabel } from './schedule-dates.js?v=20261017-admin-tap-v1';
 import { selectHomeOverviewEntries, homeOverviewToggleLabel } from './home-overview.js?v=20261017-admin-tap-v1';
 import { createArrivalTracker } from './notification-state.js?v=20261017-admin-tap-v1';
-import { createNotificationCenter } from './notification-center.js?v=20261017-admin-tap-v1';
+import { createNotificationCenter } from './notification-center.js?v=20270101-fix';
 import { getSiteVersion, incomingSupportCount, unreadSupportCount } from './support-state.js?v=20261017-admin-tap-v1';
 import {
     createFirebaseServices,
@@ -51,7 +51,7 @@ import {
     getScheduleAdminSnapshot,
     restoreScheduleSelection,
     syncPendingScheduleData
-} from "./schedule.js?v=20261017-admin-tap-v1";
+} from "./schedule.js?v=20270101-fix";
 import { currentLang, interfaceLocale, translateUI, applyKzTranslations, startInterfaceTranslations } from "./i18n.js?v=20261017-admin-tap-v1";
 import { configureGroupTools, updateGroupAnnouncements, pinControl, bindPinControls, gt, refreshGroupTools } from './group-tools.js?v=20261017-admin-tap-v1';
 import { configureActionHistory, refreshActionHistoryAccess, recordActionHistory, confirmActionHistory } from './action-history.js?v=20261017-admin-tap-v1';

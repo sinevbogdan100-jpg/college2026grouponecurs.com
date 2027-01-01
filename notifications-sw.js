@@ -2,7 +2,7 @@
 const CACHE_NAME = 'sbp-shell-20261031-compact-v1';
 const CACHE_PREFIX = 'sbp-shell-';
 const CORE_ASSETS = [
-  './site-improvements.css?v=20261017-admin-tap-v1',
+  './site-improvements.css?v=20270101-fix',
   './schedule-summary.js?v=20261017-admin-tap-v1',
   './admin-drawer.js?v=20261017-admin-tap-v1',
   './redesign.css?v=20261031-dark-mode-v1',
@@ -31,15 +31,16 @@ const CORE_ASSETS = [
   './firebase.js?v=20261017-admin-tap-v1',
   './utils.js?v=20261017-admin-tap-v1',
   './storage.js?v=20261017-admin-tap-v1',
-  './schedule.js?v=20261017-admin-tap-v1',
+  './schedule.js?v=20270101-fix',
   './i18n.js?v=20261017-admin-tap-v1',
   './performance.js?v=20261017-admin-tap-v1',
-  './notification-center.js?v=20261017-admin-tap-v1',
+  './notification-center.js?v=20270101-fix',
   './notification-state.js?v=20261017-admin-tap-v1',
   './support-state.js?v=20261017-admin-tap-v1',
-  './sbp-information.png?v=20261017-admin-tap-v1',
+  './icon-192.png?v=20270101-icons',
+  './icon-180.png?v=20270101-icons',
   './tailwind-local.css?v=20261017-admin-tap-v1',
-  './manifest.webmanifest?v=20261017-admin-tap-v1',
+  './manifest.webmanifest?v=20270101-icons',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-regular-400.woff2',
@@ -164,7 +165,7 @@ self.addEventListener('push', event => {
     payload ||= { title: 'SBP Information', body: 'Новое уведомление', key: 'toe-new', kind: 'events' };
     await self.registration.showNotification(payload.title || 'SBP Information', {
       body: payload.body || '',
-      icon: './sbp-information.png',
+      icon: './icon-192.png',
       
       tag: payload.key || 'toe-new',
       silent: false,
